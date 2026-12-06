@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Fail on any ROM or disk image in the tree
         run: |
@@ -66,7 +66,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # The commit-message scan needs history, not just the tip.
           fetch-depth: 0
@@ -125,7 +125,7 @@ jobs:
             preset: windows
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install Ninja (Linux)
         if: runner.os == 'Linux'
@@ -195,7 +195,7 @@ jobs:
       - name: Publish the compile-commands database
         # One leg is enough; it is an input to static analysis, not per-platform evidence.
         if: matrix.name == 'Linux x86-64 · Clang'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: compile-commands
           path: build/dev/compile_commands.json
@@ -211,7 +211,7 @@ jobs:
         sanitizer: [asan, tsan]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install Ninja
         run: sudo apt-get update && sudo apt-get install -y ninja-build
